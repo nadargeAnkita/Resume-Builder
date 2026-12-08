@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder</title>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">Resume<span>Builder</span></div>
+      <div class="header-note">Enter your details and see your resume update instantly.</div>
+    </div>
+    <div class="actions">
+      <button class="secondary" id="resetBtn" type="button">Reset</button>
+      <button class="primary" id="printBtn" type="button">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel editor-panel">
+      <div class="panel-heading">
+        <div><h1>Enter your details</h1><p>Your information appears in the preview as you type.</p></div>
+      </div>
+      <div class="form-content" id="editor">
+        <div class="section-title">Personal information</div>
+        <div class="field-grid">
+          <div class="field"><label for="fullName">Full name</label><input id="fullName" data-bind="name" placeholder="e.g. Ankita Nadarge"></div>
+          <div class="field"><label for="jobTitle">Professional title</label><input id="jobTitle" data-bind="role" placeholder="e.g. Python Developer"></div>
+          <div class="field"><label for="email">Email</label><input id="email" data-bind="email" type="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" data-bind="phone" placeholder="+91 98765 43210"></div>
+          <div class="field"><label for="location">Location</label><input id="location" data-bind="location" placeholder="City, Country"></div>
+          <div class="field"><label for="linkedin">LinkedIn</label><input id="linkedin" data-bind="linkedin" placeholder="linkedin.com/in/yourname"></div>
+          <div class="field full"><label for="github">GitHub / Portfolio</label><input id="github" data-bind="website" placeholder="github.com/yourname"></div>
+          <div class="field full"><label for="summary">Professional summary</label><textarea id="summary" data-bind="summary" placeholder="Write 2–3 lines about your skills, experience and career goals."></textarea></div>
+        </div>
+
+        <div class="section-title">Education</div>
+        <div id="educationFields"></div>
+        <button class="add-btn" type="button" data-add="education">+ Add education</button>
+
+        <div class="section-title">Work experience</div>
+        <div id="experienceFields"></div>
+        <button class="add-btn" type="button" data-add="experience">+ Add experience</button>
+
+        <div class="section-title">Projects</div>
+        <div id="projectFields"></div>
+        <button class="add-btn" type="button" data-add="projects">+ Add project</button>
+
+        <div class="section-title">Skills</div>
+        <div class="field full"><label for="skills">Skills (separate with commas)</label><textarea id="skills" data-bind="skills" placeholder="Python, SQL, JavaScript, HTML, CSS, Git"></textarea></div>
+        <div class="hint">Tip: Keep descriptions clear and use action words such as Developed, Built, Analyzed and Improved.</div>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="panel-heading">
+        <div><h1>Live resume preview</h1><p>A clean, simple resume layout.</p></div>
+        <span style="font-size:11px;color:#667085">A4 layout</span>
+      </div>
+      <div class="preview-wrap">
+        <article class="resume" id="resumePreview">
+          <div class="resume-header">
+            <h2 id="previewName">Your Name</h2>
+            <div class="role" id="previewRole">Your Professional Title</div>
+            <div class="contact" id="previewContact">Email · Phone · Location</div>
+          </div>
+          <section class="resume-section" id="summarySection"><h3>Profile</h3><p id="previewSummary" class="empty">Your professional summary will appear here.</p></section>
+          <section class="resume-section" id="educationSection"><h3>Education</h3><div id="previewEducation" class="empty">Add your education details.</div></section>
+          <section class="resume-section" id="experienceSection"><h3>Experience</h3><div id="previewExperience" class="empty">Add your work experience.</div></section>
+          <section class="resume-section" id="projectsSection"><h3>Projects</h3><div id="previewProjects" class="empty">Add your projects.</div></section>
+          <section class="resume-section" id="skillsSection"><h3>Technical skills</h3><div id="previewSkills" class="skills-line empty">Your skills will appear here.</div></section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js">
+    
+  </script>
+</body>
+</html>
